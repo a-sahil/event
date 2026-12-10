@@ -31,3 +31,9 @@ export async function getCurrentOrg() {
   const org = await prisma.organization.findUnique({ where: { id: session.orgId } });
   return org && org.isActive ? org : null;
 }
+
+export async function getOwnedEvent(eventId: string) {
+  const org = await getCurrentOrg();
+  if (!org) return null;
+  return prisma.event.findFirst({ where: { id: eventId, orgId: org.id } });
+}

@@ -19,3 +19,38 @@ export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
   password: z.string().min(1),
 });
+
+// Only accept images that came from our own Cloudinary account
+const cloudUrl = z
+  .string()
+  .url()
+  .refine((u) => u.startsWith("https://res.cloudinary.com/"), "Invalid image URL");
+const blank = <T extends z.ZodTypeAny>(s: T) => s.optional().or(z.literal(""));
+const timeRegex = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export const eventBase = z.object({
+  name: z.string().trim().min(3, "At least 3 characters").max(120),
+  description: z.string().trim().min(10, "Add a short description").max(5000),
+  category: z.string().trim().min(2, "Choose a category").max(50),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date"),
+  startTime: z.string().regex(timeRegex, "Pick a start time"),
+  endTime: z.string().regex(timeRegex, "Pick an end time"),
+  mode: z.enum(["ONLINE", "OFFLINE"]),
+  venue: blank(z.string().trim().max(300)),
+  organizerName: z.string().trim().min(2, "Enter organizer name").max(100),
+  contactEmail: z.string().trim().toLowerCase().email("Enter a valid email"),
+  contactPhone: blank(z.string().trim().regex(phoneRegex, "Enter a valid phone number")),
+  bannerUrl: blank(cloudUrl),
+  logoUrl: blank(cloudUrl),
+  images: z.array(cloudUrl).max(6, "Maximum 6 images").default([]),
+  videoUrl: blank(z.string().url("Enter a valid link").refine((u) => u.startsWith("https://"), "Use an https link")),
+});
+
+export const eventSchema = eventBase
+  .refine((d) => d.endTime > d.startTime, { path: ["endTime"], message: "End time must be after start time" })
+  .refine((d) => d.mode === "ONLINE" ? !!d.venue : !!d.venue, {
+    path: ["venue"],
+    message: "Enter the venue or meeting link",
+  });
+
+export type EventInput = z.infer<typeof eventSchema>;
