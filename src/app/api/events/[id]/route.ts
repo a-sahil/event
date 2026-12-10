@@ -14,3 +14,10 @@ export const PATCH = handle(async (req: Request, { params }: Ctx) => {
   await prisma.event.update({ where: { id: event.id }, data: toEventData(input) }); // slug untouched
   return NextResponse.json({ ok: true });
 });
+
+export const DELETE = handle(async (_req: Request, { params }: Ctx) => {
+  const { id } = await params;
+  const { event } = await requireOwnedEvent(id);
+  await prisma.event.delete({ where: { id: event.id } }); // cascades to fields, tickets, registrations
+  return NextResponse.json({ ok: true });
+});

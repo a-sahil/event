@@ -54,3 +54,32 @@ export const eventSchema = eventBase
   });
 
 export type EventInput = z.infer<typeof eventSchema>;
+
+
+export const ticketsSchema = z
+  .object({
+    maxRegistrations: z.number({ message: "Enter a number" }).int().min(1, "At least 1").max(1_000_000).nullable(),
+    regStartsAt: z.string().datetime().nullable(),
+    regEndsAt: z.string().datetime().nullable(),
+    categories: z
+      .array(
+        z.object({
+          id: z.string().optional(),
+          name: z.string().trim().min(2, "Name is too short").max(50),
+          description: blank(z.string().trim().max(200)),
+          quantity: z.number({ message: "Enter a number" }).int("Whole number only").min(1, "At least 1").max(1_000_000),
+        })
+      )
+      .min(1, "Add at least one ticket category")
+      .max(10, "Maximum 10 categories"),
+  })
+  .refine((d) => !d.regStartsAt || !d.regEndsAt || d.regEndsAt > d.regStartsAt, {
+    path: ["regEndsAt"],
+    message: "End must be after the start",
+  })
+  .refine(
+    (d) => new Set(d.categories.map((c) => c.name.toLowerCase())).size === d.categories.length,
+    { path: ["categories"], message: "Category names must be unique" }
+  );
+
+export type TicketsInput = z.infer<typeof ticketsSchema>;
