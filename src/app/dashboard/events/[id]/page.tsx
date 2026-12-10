@@ -23,10 +23,12 @@ export default async function EventOverviewPage({ params }: { params: Promise<{ 
         <div className="space-y-3 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold">{e.name}</h1>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/edit`}>Edit details</Link></Button>
               <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/tickets`}>Tickets &amp; capacity</Link></Button>
               <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/form`}>Registration form</Link></Button>
+              <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/landing`}>Landing page</Link></Button>
+              <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/preview`}>Preview</Link></Button>
             </div>
           </div>
           <p className="text-sm text-muted-foreground">

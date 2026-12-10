@@ -21,7 +21,7 @@ export const loginSchema = z.object({
 });
 
 // Only accept images that came from our own Cloudinary account
-const cloudUrl = z
+export const cloudUrl = z
   .string()
   .url()
   .refine((u) => u.startsWith("https://res.cloudinary.com/"), "Invalid image URL");
