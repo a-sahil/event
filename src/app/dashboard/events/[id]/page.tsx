@@ -35,7 +35,15 @@ export default async function EventOverviewPage({ params }: { params: Promise<{ 
             {formatDate(e.date)} · {e.startTime}-{e.endTime} · {e.mode.toLowerCase()} · {e.status.toLowerCase()}
           </p>
           <p className="text-sm">
-            Public link: <code>/event/{e.slug}</code>{" "}
+            Public link:{" "}
+            <Link
+              href={`/event/${e.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              <code>/event/{e.slug}</code>
+            </Link>{" "}
             {e.status === "PUBLISHED" ? "(live)" : "(live after publishing)"}
           </p>
           <p className="text-sm">

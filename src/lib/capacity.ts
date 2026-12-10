@@ -1,4 +1,5 @@
 import { prisma } from "./prisma";
+import type { Prisma } from "@prisma/client";
 
 type EventLike = {
   status: string; isTakenDown: boolean; registrationClosed: boolean; date: Date;
@@ -32,11 +33,11 @@ export function computeRegState(event: EventLike, tickets: TicketLike[], now = n
   return { open: reason === null, reason, totalSold, remaining, categories };
 }
 
-export async function loadRegState(eventId: string) {
+export async function loadRegState(eventId: string, db: Prisma.TransactionClient = prisma) {
   const [event, tickets, counts] = await Promise.all([
-    prisma.event.findUniqueOrThrow({ where: { id: eventId } }),
-    prisma.ticketCategory.findMany({ where: { eventId }, orderBy: { id: "asc" } }),
-    prisma.registration.groupBy({ by: ["ticketCategoryId"], where: { eventId }, _count: { _all: true } }),
+    db.event.findUniqueOrThrow({ where: { id: eventId } }),
+    db.ticketCategory.findMany({ where: { eventId }, orderBy: { id: "asc" } }),
+    db.registration.groupBy({ by: ["ticketCategoryId"], where: { eventId }, _count: { _all: true } }),
   ]);
   const sold = new Map(counts.map((c) => [c.ticketCategoryId, c._count._all]));
   const state = computeRegState(event, tickets.map((t) => ({ ...t, sold: sold.get(t.id) ?? 0 })));

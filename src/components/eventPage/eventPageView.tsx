@@ -207,7 +207,7 @@ export function EventPageView({ event, config, registration }: { event: PageEven
   const vars = { "--p": theme.primary, "--on-p": readableOn(theme.primary), "--bg": theme.background, "--tx": theme.text } as CSSProperties;
 
   return (
-    <div className={FONT_VARS} style={{ ...vars, backgroundColor: "var(--bg)", color: "var(--tx)", fontFamily: FONTS[theme.font].family }}>
+    <div className={`${FONT_VARS} min-h-screen`} style={{ ...vars, backgroundColor: "var(--bg)", color: "var(--tx)", fontFamily: FONTS[theme.font].family }}>
       <Hero event={event} config={config} />
       <main className={`mx-auto space-y-12 px-5 py-12 ${config.template === "modern" ? "max-w-5xl" : "max-w-3xl"}`}>
         {config.sections.map((s) => {
