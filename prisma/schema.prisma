@@ -94,6 +94,8 @@ model FormField {
   options    Json?     // for dropdown / radio / checkbox
   validation Json?     // min/max length, number range
   position   Int
+  systemKey  String? 
+  @@unique([eventId, systemKey])   
   @@index([eventId])
 }
 

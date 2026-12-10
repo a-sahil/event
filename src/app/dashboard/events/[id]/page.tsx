@@ -26,6 +26,7 @@ export default async function EventOverviewPage({ params }: { params: Promise<{ 
             <div className="flex gap-2">
               <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/edit`}>Edit details</Link></Button>
               <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/tickets`}>Tickets &amp; capacity</Link></Button>
+              <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/form`}>Registration form</Link></Button>
             </div>
           </div>
           <p className="text-sm text-muted-foreground">

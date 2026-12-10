@@ -5,6 +5,7 @@ import { requireOrg } from "@/lib/auth";
 import { eventSchema } from "@/lib/validators";
 import { toEventData, uniqueSlug } from "@/lib/events";
 import { defaultPageConfig } from "@/lib/page-config";
+import { DEFAULT_FIELDS } from "@/lib/form-schema";
 
 export const POST = handle(async (req: Request) => {
   const org = await requireOrg();
@@ -13,7 +14,10 @@ export const POST = handle(async (req: Request) => {
 
   const today = new Date();
   today.setUTCHours(0, 0, 0, 0);
-  if (data.date < today) throw new HttpError(400, "Event date cannot be in the past");
+
+  if (data.date < today) {
+    throw new HttpError(400, "Event date cannot be in the past");
+  }
 
   const event = await prisma.event.create({
     data: {
@@ -21,7 +25,20 @@ export const POST = handle(async (req: Request) => {
       orgId: org.id, // always from the session, never from the request body
       slug: await uniqueSlug(input.name),
       pageConfig: defaultPageConfig(input),
+
+      formFields: {
+        create: DEFAULT_FIELDS.map((f, position) => ({
+          label: f.label,
+          type: f.type,
+          required: f.required,
+          systemKey: f.systemKey,
+          options: [],
+          validation: {},
+          position,
+        })),
+      },
     },
   });
+
   return NextResponse.json({ id: event.id }, { status: 201 });
 });
