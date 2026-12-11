@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { maskEmail } from "@/lib/registration";
 import { formatEventDate, normalizePageConfig } from "@/lib/page-config";
+import QRCode from "qrcode";
 
 export const metadata: Metadata = { title: "Registration confirmed", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -15,6 +16,8 @@ export default async function RegisteredPage({ params }: { params: Promise<{ slu
 
   const e = reg.event;
   const accent = normalizePageConfig(e.pageConfig, e).theme.primary;
+  const qr = await QRCode.toDataURL(reg.code, { margin: 1, width: 240 });
+  const cancelled = e.status === "CANCELLED";
   const row = (k: string, v: string) => (
     <div className="flex justify-between gap-4 py-2"><dt className="text-gray-600">{k}</dt><dd className="text-right font-medium">{v}</dd></div>
   );
@@ -31,8 +34,22 @@ export default async function RegisteredPage({ params }: { params: Promise<{ slu
         <div className="rounded-lg bg-gray-50 p-4 text-center">
           <p className="text-xs uppercase tracking-wide text-gray-500">Registration ID</p>
           <p className="text-2xl font-bold tracking-wider">{reg.code}</p>
-          <p className="text-xs text-gray-500">Keep this. You may need it at the event.</p>
+          {!cancelled && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={qr} alt={`QR code for ${reg.code}`} className="mx-auto mt-3 h-40 w-40" />
+          )}
+          <p className="mt-2 text-xs text-gray-500">Show this at the event, or download your ticket.</p>
         </div>
+
+        {!cancelled && (
+          <a
+            href={`/api/public/registrations/${reg.code}/ticket`}
+            className="block rounded-md py-2.5 text-center text-sm font-semibold text-white"
+            style={{ backgroundColor: accent }}
+          >
+            Download ticket (PDF)
+          </a>
+        )}
 
         <dl className="divide-y text-sm">
           {row("Event", e.name)}
