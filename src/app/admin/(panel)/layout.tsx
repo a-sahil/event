@@ -8,8 +8,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!admin) redirect("/api/auth/clear?to=admin");
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      <header className="border-b bg-background">
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-black/35 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <nav className="flex items-center gap-5 text-sm">
             <Link href="/admin" className="font-semibold">Admin</Link>

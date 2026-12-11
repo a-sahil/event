@@ -9,10 +9,10 @@ type EventRow = {
 };
 
 const statusStyle: Record<string, string> = {
-  DRAFT: "bg-gray-100 text-gray-700",
-  PUBLISHED: "bg-green-100 text-green-700",
-  UNPUBLISHED: "bg-yellow-100 text-yellow-800",
-  CANCELLED: "bg-red-100 text-red-700",
+  DRAFT: "bg-white/10 text-white/70",
+  PUBLISHED: "bg-[#3ddc84]/15 text-[#8cf0b6]",
+  UNPUBLISHED: "bg-amber-400/15 text-amber-200",
+  CANCELLED: "bg-red-400/15 text-red-200",
 };
 
 export function formatDate(d: Date) {
@@ -29,7 +29,7 @@ export function EventList({
   empty: string;
 }) {
   return (
-    <section className="rounded-xl border bg-background p-5">
+    <section className="glass rounded-3xl p-5">
       <h2 className="mb-3 text-lg font-semibold">{title}</h2>
       {events.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted-foreground">{empty}</p>

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { EventTakedown } from "@/components/admin/adminActions";
 import { Pager } from "@/components/admin/pager";
 
-const selectCls = "h-9 w-full rounded-md border bg-background px-3 text-sm";
+const selectCls = "h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm";
 
 export default async function AdminEvents({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -91,7 +91,7 @@ export default async function AdminEvents({ searchParams }: {
                       <td className="whitespace-nowrap py-2 pr-4">{formatDate(e.date)}</td>
                       <td className="py-2 pr-4">{e._count.registrations}</td>
                       <td className="py-2 pr-4">
-                        <span className={`rounded-full px-2 py-0.5 text-xs ${e.isTakenDown ? "bg-red-100 text-red-700" : "bg-gray-100 text-gray-700"}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-xs ${e.isTakenDown ? "bg-red-400/15 text-red-200" : "bg-white/10 text-white/70"}`}>
                           {e.isTakenDown ? "taken down" : e.status.toLowerCase()}
                         </span>
                       </td>

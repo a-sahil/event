@@ -38,9 +38,12 @@ export default function SignupPage() {
   );
 
   return (
-    <main className="min-h-screen grid place-items-center p-4">
-      <form onSubmit={onSubmit} className="w-full max-w-md space-y-4 rounded-xl border p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold">Create your organization</h1>
+    <main className="grid min-h-screen place-items-center p-4">
+      <form onSubmit={onSubmit} className="glass w-full max-w-md space-y-4 rounded-[28px] p-7">
+        <div className="space-y-1 text-center">
+          <p className="text-sm font-medium text-[#3ddc84]">gather</p>
+          <h1 className="text-2xl font-semibold">Create your organization</h1>
+        </div>
         {input("name", "Organization name")}
         {input("email", "Email", "email")}
         {input("phone", "Phone", "tel")}
@@ -54,8 +57,8 @@ export default function SignupPage() {
         <Button type="submit" className="w-full" disabled={loading}>
           {loading ? "Creating account..." : "Sign up"}
         </Button>
-        <p className="text-sm text-center">
-          Already registered? <Link href="/login" className="underline">Log in</Link>
+        <p className="text-center text-sm text-white/70">
+          Already registered? <Link href="/login" className="font-medium text-[#3ddc84]">Log in</Link>
         </p>
       </form>
     </main>

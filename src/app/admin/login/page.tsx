@@ -26,8 +26,9 @@ export default function AdminLoginPage() {
 
   return (
     <main className="grid min-h-screen place-items-center p-4">
-      <form onSubmit={onSubmit} className="w-full max-w-sm space-y-4 rounded-xl border p-6 shadow-sm">
-        <div>
+      <form onSubmit={onSubmit} className="glass w-full max-w-sm space-y-4 rounded-[28px] p-7">
+        <div className="text-center">
+          <p className="text-sm font-medium text-[#3ddc84]">gather</p>
           <h1 className="text-2xl font-semibold">Admin sign in</h1>
           <p className="text-sm text-muted-foreground">Platform administrators only.</p>
         </div>

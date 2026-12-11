@@ -7,7 +7,7 @@ import { EventList, formatDate } from "@/components/eventList";
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border bg-background p-5">
+    <div className="glass rounded-3xl p-5">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="mt-1 text-3xl font-semibold">{value}</p>
     </div>
@@ -42,7 +42,7 @@ export default async function DashboardPage() {
         <EventList title="Past events" events={d.past} empty="No past events yet." />
       </div>
 
-      <section className="rounded-xl border bg-background p-5">
+      <section className="glass rounded-3xl p-5">
         <h2 className="mb-3 text-lg font-semibold">Recent registrations</h2>
         {d.recent.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">No registrations yet.</p>

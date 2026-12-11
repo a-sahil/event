@@ -69,14 +69,17 @@ export default function LoginPage() {
   );
 
   return (
-    <main className="min-h-screen grid place-items-center p-4">
+    <main className="grid min-h-screen place-items-center p-4">
       <form
         onSubmit={onSubmit}
-        className="w-full max-w-md space-y-4 rounded-xl border p-6 shadow-sm"
+        className="glass w-full max-w-md space-y-4 rounded-[28px] p-7"
       >
-        <h1 className="text-2xl font-semibold">
-          Login to your organization
-        </h1>
+        <div className="space-y-1 text-center">
+          <p className="text-sm font-medium text-[#3ddc84]">gather</p>
+          <h1 className="text-2xl font-semibold">
+            Login to your organization
+          </h1>
+        </div>
 
         {input("email", "Email", "email")}
         {input("password", "Password", "password")}
@@ -91,9 +94,9 @@ export default function LoginPage() {
           {loading ? "Logging in..." : "Log in"}
         </Button>
 
-        <p className="text-sm text-center">
-          Don't have an account?{" "}
-          <Link href="/signup" className="underline">
+        <p className="text-center text-sm text-white/70">
+          Don&apos;t have an account?{" "}
+          <Link href="/signup" className="font-medium text-[#3ddc84]">
             Sign up
           </Link>
         </p>

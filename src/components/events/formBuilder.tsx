@@ -12,7 +12,7 @@ import {
 } from "@/lib/form-schema";
 
 type Row = FieldDraft & { key: string };
-const selectCls = "h-9 w-full rounded-md border bg-background px-3 text-sm";
+const selectCls = "h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm";
 const BLANK: FieldDraft = { systemKey: null, label: "", type: "TEXT", required: false, options: [], validation: {} };
 
 export function FormBuilder({ eventId, initial, hasRegistrations }: {

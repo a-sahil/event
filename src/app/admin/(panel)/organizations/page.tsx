@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { OrgToggle } from "@/components/admin/adminActions";
 import { Pager } from "@/components/admin/pager";
 
-const selectCls = "h-9 w-full rounded-md border bg-background px-3 text-sm";
+const selectCls = "h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm";
 
 export default async function AdminOrganizations({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -88,7 +88,7 @@ export default async function AdminOrganizations({ searchParams }: {
                     <td className="py-2 pr-4">{stats.get(o.id)?.regs ?? 0}</td>
                     <td className="whitespace-nowrap py-2 pr-4">{formatDateTime(o.createdAt)}</td>
                     <td className="py-2 pr-4">
-                      <span className={`rounded-full px-2 py-0.5 text-xs ${o.isActive ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-xs ${o.isActive ? "bg-[#3ddc84]/15 text-[#8cf0b6]" : "bg-red-400/15 text-red-200"}`}>
                         {o.isActive ? "active" : "deactivated"}
                       </span>
                     </td>

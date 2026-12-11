@@ -13,7 +13,7 @@ import {
   type PageConfig, type PageEvent, type Section, type SectionType,
 } from "@/lib/page-config";
 
-const selectCls = "h-9 w-full rounded-md border bg-background px-3 text-sm";
+const selectCls = "h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm";
 
 function Field({ label, value, onChange, rows, placeholder }: {
   label: string; value: string; onChange: (v: string) => void; rows?: number; placeholder?: string;

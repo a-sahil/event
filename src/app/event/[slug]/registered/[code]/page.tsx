@@ -19,19 +19,19 @@ export default async function RegisteredPage({ params }: { params: Promise<{ slu
   const qr = await QRCode.toDataURL(reg.code, { margin: 1, width: 240 });
   const cancelled = e.status === "CANCELLED";
   const row = (k: string, v: string) => (
-    <div className="flex justify-between gap-4 py-2"><dt className="text-gray-600">{k}</dt><dd className="text-right font-medium">{v}</dd></div>
+    <div className="flex justify-between gap-4 py-2"><dt className="text-white/55">{k}</dt><dd className="text-right font-medium">{v}</dd></div>
   );
 
   return (
-    <main className="min-h-screen bg-gray-50 p-4">
-      <div className="mx-auto mt-10 max-w-md space-y-5 rounded-xl border bg-white p-6 text-gray-900 shadow-sm">
+    <main className="min-h-screen p-4">
+      <div className="glass mx-auto mt-10 max-w-md space-y-5 rounded-[28px] p-6 text-white">
         <div className="text-center">
           <div className="mx-auto grid h-12 w-12 place-items-center rounded-full text-2xl text-white" style={{ backgroundColor: accent }}>✓</div>
           <h1 className="mt-3 text-2xl font-semibold">You&apos;re registered!</h1>
-          <p className="text-sm text-gray-600">A confirmation was sent to {maskEmail(reg.email)}</p>
+          <p className="text-sm text-white/60">A confirmation was sent to {maskEmail(reg.email)}</p>
         </div>
 
-        <div className="rounded-lg bg-gray-50 p-4 text-center">
+        <div className="rounded-2xl bg-white p-4 text-center text-gray-900">
           <p className="text-xs uppercase tracking-wide text-gray-500">Registration ID</p>
           <p className="text-2xl font-bold tracking-wider">{reg.code}</p>
           {!cancelled && (
@@ -44,7 +44,7 @@ export default async function RegisteredPage({ params }: { params: Promise<{ slu
         {!cancelled && (
           <a
             href={`/api/public/registrations/${reg.code}/ticket`}
-            className="block rounded-md py-2.5 text-center text-sm font-semibold text-white"
+            className="block rounded-full py-2.5 text-center text-sm font-semibold text-white"
             style={{ backgroundColor: accent }}
           >
             Download ticket (PDF)
@@ -60,7 +60,7 @@ export default async function RegisteredPage({ params }: { params: Promise<{ slu
           {e.mode === "ONLINE" ? row("Join link", e.venue ?? "") : row("Venue", e.venue ?? "")}
         </dl>
 
-        <Link href={`/event/${slug}`} className="block text-center text-sm underline">Back to event page</Link>
+        <Link href={`/event/${slug}`} className="block text-center text-sm text-[#3ddc84]">Back to event page</Link>
       </div>
     </main>
   );

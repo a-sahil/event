@@ -27,7 +27,7 @@ const STEPS = [
   { title: "Review", fields: [] as string[] },
 ];
 const CATEGORIES = ["Tech", "Workshop", "Conference", "Cultural", "Sports", "Business", "Other"];
-const selectCls = "h-9 w-full rounded-md border bg-background px-3 text-sm";
+const selectCls = "h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm";
 
 export function EventForm({ eventId, initial }: { eventId?: string; initial?: EventFormValues }) {
   const router = useRouter();

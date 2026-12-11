@@ -5,7 +5,7 @@ import { formatDateTime } from "@/lib/participants";
 
 function Stat({ label, value, note }: { label: string; value: number; note?: string }) {
   return (
-    <div className="rounded-xl border bg-background p-5">
+    <div className="glass rounded-3xl p-5">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="mt-1 text-3xl font-semibold">{value}</p>
       {note && <p className="text-xs text-muted-foreground">{note}</p>}
@@ -30,7 +30,7 @@ export default async function AdminOverview() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border bg-background p-5">
+        <section className="glass rounded-3xl p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-semibold">Newest organizations</h2>
             <Link href="/admin/organizations" className="text-sm underline">View all</Link>
@@ -47,7 +47,7 @@ export default async function AdminOverview() {
           )}
         </section>
 
-        <section className="rounded-xl border bg-background p-5">
+        <section className="glass rounded-3xl p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-semibold">Newest events</h2>
             <Link href="/admin/events" className="text-sm underline">View all</Link>

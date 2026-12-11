@@ -19,14 +19,13 @@ export function RegistrationForm({ slug, open, reason, totalRemaining, categorie
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Always a light card, so inputs stay readable whatever theme the organizer picked
-  const shell = "rounded-lg border bg-white p-5 text-gray-900 shadow-sm";
+  const shell = "glass rounded-3xl p-5 text-white";
 
   if (!open)
     return (
       <div className={shell}>
         <p className="font-medium">{reason ?? "Registrations are not open"}</p>
-        <p className="mt-1 text-sm text-gray-600">Check back later or contact the organizer.</p>
+        <p className="mt-1 text-sm text-white/60">Check back later or contact the organizer.</p>
       </div>
     );
 
@@ -68,7 +67,7 @@ export function RegistrationForm({ slug, open, reason, totalRemaining, categorie
       <div>
         <div className="mb-2 flex items-baseline justify-between">
           <p className="text-sm font-medium">Choose your ticket</p>
-          <p className={`text-sm ${totalRemaining <= 10 ? "font-medium text-amber-700" : "text-gray-600"}`}>
+          <p className={`text-sm ${totalRemaining <= 10 ? "font-medium text-amber-200" : "text-white/60"}`}>
             {totalRemaining} seat{totalRemaining === 1 ? "" : "s"} left
           </p>
         </div>
@@ -76,14 +75,14 @@ export function RegistrationForm({ slug, open, reason, totalRemaining, categorie
           {categories.map((c) => (
             <label
               key={c.id}
-              className={`flex items-start gap-3 rounded-md border p-3 ${c.remaining <= 0 ? "opacity-50" : "cursor-pointer"} ${ticket === c.id ? "border-gray-900 ring-1 ring-gray-900" : ""}`}
+              className={`flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 ${c.remaining <= 0 ? "opacity-50" : "cursor-pointer"} ${ticket === c.id ? "border-[#3ddc84] ring-1 ring-[#3ddc84]" : ""}`}
             >
               <input type="radio" name="ticket" className="mt-1" checked={ticket === c.id} disabled={c.remaining <= 0} onChange={() => setTicket(c.id)} />
               <span className="flex-1">
                 <span className="block font-medium">{c.name}</span>
-                {c.description && <span className="block text-sm text-gray-600">{c.description}</span>}
+                {c.description && <span className="block text-sm text-white/60">{c.description}</span>}
               </span>
-              <span className="text-sm text-gray-600">{c.remaining <= 0 ? "Sold out" : `${c.remaining} left`}</span>
+              <span className="text-sm text-white/60">{c.remaining <= 0 ? "Sold out" : `${c.remaining} left`}</span>
             </label>
           ))}
         </div>
