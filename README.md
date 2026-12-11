@@ -10,7 +10,7 @@ Built for the Addon Shareware Private Limited hiring assignment.
 | Role | Email | Password | Login URL |
 |---|---|---|---|
 | Organization | TODO_ORG_EMAIL | TODO_ORG_PASSWORD | `/login` |
-| Platform admin | TODO_ADMIN_EMAIL | TODO_ADMIN_PASSWORD | `/admin/login` |
+| Platform admin | admin@example.com | 	admin@1234567 | `/admin/login` |
 
 A demo event is already published on the organization account. These are throwaway credentials for review only.
 
