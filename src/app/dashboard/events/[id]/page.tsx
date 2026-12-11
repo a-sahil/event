@@ -29,6 +29,7 @@ export default async function EventOverviewPage({ params }: { params: Promise<{ 
               <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/form`}>Registration form</Link></Button>
               <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/landing`}>Landing page</Link></Button>
               <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/preview`}>Preview</Link></Button>
+              <Button asChild variant="outline"><Link href={`/dashboard/events/${e.id}/participants`}>Participants ({s.totalSold})</Link></Button>
             </div>
           </div>
           <p className="text-sm text-muted-foreground">
