@@ -11,26 +11,66 @@ import { RegistrationForm } from "@/components/eventPage/registrationForm";
 export const dynamic = "force-dynamic"; // seat counts must always be fresh
 
 const getPublicEvent = cache(async (slug: string) => {
-  const e = await prisma.event.findUnique({ where: { slug } });
-  if (!e || e.isTakenDown || (e.status !== "PUBLISHED" && e.status !== "CANCELLED")) return null;
+  const e = await prisma.event.findUnique({
+    where: { slug },
+    include: {
+      org: {
+        select: {
+          isActive: true,
+        },
+      },
+    },
+  });
+
+  if (
+    !e ||
+    e.isTakenDown ||
+    !e.org.isActive ||
+    (e.status !== "PUBLISHED" && e.status !== "CANCELLED")
+  ) {
+    return null;
+  }
+
   return e;
 });
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  params: Promise<{ slug: string }>;
+};
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
   const e = await getPublicEvent((await params).slug);
+
   if (!e) return { title: "Event not found" };
+
   const description = e.description.slice(0, 160);
-  return { title: e.name, description, openGraph: { title: e.name, description, images: e.bannerUrl ? [e.bannerUrl] : [] } };
+
+  return {
+    title: e.name,
+    description,
+    openGraph: {
+      title: e.name,
+      description,
+      images: e.bannerUrl ? [e.bannerUrl] : [],
+    },
+  };
 }
 
 export default async function PublicEventPage({ params }: Props) {
   const e = await getPublicEvent((await params).slug);
+
   if (!e) notFound();
 
-  const [state, rows] = await Promise.all([loadRegState(e.id), loadFormFields(e.id)]);
-  const formReady = rows.some((r) => r.systemKey === "name") && rows.some((r) => r.systemKey === "email");
+  const [state, rows] = await Promise.all([
+    loadRegState(e.id),
+    loadFormFields(e.id),
+  ]);
+
+  const formReady =
+    rows.some((r) => r.systemKey === "name") &&
+    rows.some((r) => r.systemKey === "email");
 
   return (
     <EventPageView
@@ -42,7 +82,12 @@ export default async function PublicEventPage({ params }: Props) {
           open={state.open && formReady}
           reason={formReady ? state.reason : "Registrations are not open"}
           totalRemaining={state.remaining}
-          categories={state.categories.map((c) => ({ id: c.id, name: c.name, description: c.description, remaining: c.remaining }))}
+          categories={state.categories.map((c) => ({
+            id: c.id,
+            name: c.name,
+            description: c.description,
+            remaining: c.remaining,
+          }))}
           fields={rows.map(toFieldDef)}
         />
       }

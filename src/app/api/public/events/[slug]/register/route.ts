@@ -16,8 +16,11 @@ export const POST = handle(async (req: Request, { params }: Ctx) => {
   const { slug } = await params;
   const body = bodySchema.parse(await req.json());
 
-  const event = await prisma.event.findUnique({ where: { slug } });
-  if (!event || event.isTakenDown) throw new HttpError(404, "Event not found");
+  const event = await prisma.event.findUnique({
+    where: { slug },
+    include: { org: { select: { isActive: true } } },
+  });
+  if (!event || event.isTakenDown || !event.org.isActive) throw new HttpError(404, "Event not found");
 
   const rows = await loadFormFields(event.id);
   const nameF = rows.find((r) => r.systemKey === "name");

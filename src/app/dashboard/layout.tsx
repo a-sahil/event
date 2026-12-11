@@ -5,7 +5,7 @@ import { LogoutButton } from "@/components/logoutButton";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const org = await getCurrentOrg();
-  if (!org) redirect("/login");
+  if (!org) redirect("/api/auth/clear");
 
   return (
     <div className="min-h-screen bg-muted/30">

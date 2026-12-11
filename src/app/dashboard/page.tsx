@@ -16,7 +16,7 @@ function Stat({ label, value }: { label: string; value: number }) {
 
 export default async function DashboardPage() {
   const org = await getCurrentOrg();
-  if (!org) redirect("/login");
+  if (!org) redirect("/api/auth/clear");
   const d = await getDashboardData(org.id);
 
   return (

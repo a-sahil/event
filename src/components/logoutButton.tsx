@@ -3,14 +3,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-export function LogoutButton() {
+export function LogoutButton({ to = "/login" }: { to?: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
   async function logout() {
     setLoading(true);
     await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/login");
+    router.push(to);
     router.refresh();
   }
 
