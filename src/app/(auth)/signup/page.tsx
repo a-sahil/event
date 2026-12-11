@@ -49,8 +49,9 @@ export default function SignupPage() {
           <Label htmlFor="description">Description (optional)</Label>
           <Textarea id="description" name="description" rows={3} />
         </div>
+        {fields.description && <p className="text-sm text-red-600">{fields.description[0]}</p>}
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <Button className="w-full" disabled={loading}>
+        <Button type="submit" className="w-full" disabled={loading}>
           {loading ? "Creating account..." : "Sign up"}
         </Button>
         <p className="text-sm text-center">

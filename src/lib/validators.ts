@@ -11,7 +11,13 @@ export const signupSchema = z.object({
     .min(8, "At least 8 characters")
     .regex(/[A-Za-z]/, "Include a letter")
     .regex(/[0-9]/, "Include a number"),
-  description: z.string().trim().max(500).optional(),
+  description: z
+    .string()
+    .trim()
+    .max(500)
+    .optional()
+    .or(z.literal(""))
+    .transform((value) => value || undefined),
   logoUrl: z.string().url().optional(), // file upload arrives in Step 5
 });
 
