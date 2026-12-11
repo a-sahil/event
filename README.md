@@ -19,7 +19,7 @@ A demo event is already published on the organization account. These are throwaw
 | Layer | Choice | Reason |
 |---|---|---|
 | Framework | Next.js (App Router) + TypeScript | One codebase for UI and API. Server-rendered public pages at `/event/<slug>`. |
-| Database | PostgreSQL (Neon) | The data is relational (organization → events → tickets → registrations), and transactions with row locks make seat limits race-safe. JSONB holds the flexible parts: landing page config and submitted answers. |
+| Database | PostgreSQL | The data is relational (organization → events → tickets → registrations), and transactions with row locks make seat limits race-safe. JSONB holds the flexible parts: landing page config and submitted answers. |
 | ORM | Prisma | Typed queries, migrations, and a schema file that doubles as documentation. |
 | Validation | Zod | One schema definition runs on both client and server. The registration schema is built at runtime from the saved form fields. |
 | Auth | bcrypt + signed JWT (`jose`) in an HttpOnly cookie | Small enough to explain fully. Roles and account status are re-checked in the database on every protected request. |
@@ -27,7 +27,7 @@ A demo event is already published on the organization account. These are throwaw
 | Images | Cloudinary | Serverless hosts have no persistent disk. |
 | Email | Nodemailer over SMTP | Works with any provider by changing env values. |
 | Tickets | `pdf-lib` + `qrcode` | Pure-JS PDF generation that works on serverless hosts. |
-| Hosting | Vercel + Neon | Free tiers. |
+| Hosting | Vercel | Free tiers. |
 
 ## Features
 
@@ -48,6 +48,12 @@ A demo event is already published on the organization account. These are throwaw
 - Two landing page templates.
 - Multiple event images and a promotional video link.
 - Custom validation rules (min/max length, number range).
+
+### Skipped
+- Drag-and-drop reordering (up/down buttons are used instead).
+- Registrations-over-time chart.
+- File-upload form field.
+- Automated tests.
 
 ## Run locally
 
@@ -169,6 +175,20 @@ Design notes:
 - CSV export neutralises cells that start with `=`, `+`, `-`, or `@` to prevent spreadsheet formula injection.
 - Secrets live in `.env` (git-ignored); `.env.example` is committed.
 
+## Assumptions
+ 
+- **Active event:** published, not taken down, and dated today or later.
+- **Slugs** are generated once from the event name and never change, so shared links keep working. Duplicates get a short random suffix.
+- **Seat limits** apply at two levels: each category's quantity and the optional event-wide maximum. The smaller one wins.
+- A category or form field that already has registrations cannot be deleted, and its quantity or type cannot be reduced below existing data.
+- **One registration per email per event.**
+- Every event always has **Full name** and **Email** fields (they can be relabelled and reordered, not removed).
+- An event needs at least one ticket category and a saved form before it can be published.
+- Cancelled events remain viewable at their link with a notice, but accept no registrations and issue no tickets.
+- **Online events:** the meeting link is never shown on the public page. It appears only in the confirmation email and on the confirmation page.
+- Event dates are plain calendar dates; displayed registration times and date filters use **UTC**.
+- The registration email is sent after the registration is saved. If sending fails, the registration still succeeds and the error is logged.
+- Admin accounts are created by script only. Deactivating an organization locks it out immediately and hides its public events; takedowns are reversible only by an admin.
 
 ## Project structure
 
